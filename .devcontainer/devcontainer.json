@@ -1,0 +1,43 @@
+{
+  "name": "React-Vite-Gemini-MCP",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "features": {
+    // Ensures git credential helper works
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+    
+  // Forward Ports:
+  // 5173: Vite Development Server
+  // 9222: Chrome Remote Debugging Port (optional, for connecting host tools)
+  "forwardPorts": [5173, 9222, 9333],
+
+  // Lifecycle Hooks
+  "postCreateCommand": "npm install && npx playwright install chromium",
+
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "Google.gemini-code-assist" // Helps with Gemini context in editor
+      ],
+      "settings": {
+        "editor.formatOnSave": true
+      }
+    }
+  },
+
+  // Critical: Shared Memory Size
+  // Chrome can crash on complex pages if /dev/shm is too small (default is 64MB).
+  "runArgs": [
+    "--shm-size=2gb",
+    "--init",
+    "--cap-add=SYS_ADMIN"
+  ],
+
+  "remoteUser": "node"
+}
